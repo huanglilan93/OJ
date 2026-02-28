@@ -1,0 +1,37 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE / Editor
+.idea
+.vscode/
+*.swp
+*.iml
+.project
+.classpath
+.settings/
+
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node / JS
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs and Packaging
+*.log
+*.zip
+*.tar.gz
+*.rar
+deploy/mysql/data/

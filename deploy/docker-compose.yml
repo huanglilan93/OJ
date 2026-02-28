@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.4.2
+    container_name: oj-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: oj_root_password
+      MYSQL_DATABASE: oj_platform
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./mysql/data:/var/lib/mysql
+
+  redis:
+    image: redis:7.4.0
+    container_name: oj-redis
+    restart: always
+    command: redis-server --requirepass oj_redis_password --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis/data:/data
+
+  rabbitmq:
+    image: rabbitmq:4.0-management
+    container_name: oj-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: oj_admin
+      RABBITMQ_DEFAULT_PASS: oj_mq_password
+    ports:
+      - "5672:5672"    # AMQP port
+      - "15672:15672"  # Management UI port
+    volumes:
+      - ./rabbitmq/data:/var/lib/rabbitmq
+
+  nacos:
+    image: nacos/nacos-server:v2.4.3
+    container_name: oj-nacos
+    restart: always
+    environment:
+      - MODE=standalone
+    ports:
+      - "8848:8848"
+      - "9848:9848"
